@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 600" role="img" aria-labelledby="title desc">
+  <title id="title">论文图片占位图</title><desc id="desc">请替换为论文方法图或结果图</desc>
+  <rect width="960" height="600" fill="#f3f6f7"/>
+  <g fill="none" stroke="#a9b7bd" stroke-width="8">
+    <rect x="104" y="120" width="214" height="128" rx="4"/><rect x="642" y="120" width="214" height="128" rx="4"/><rect x="373" y="352" width="214" height="128" rx="4"/>
+    <path d="M318 184h324M749 248 587 369M211 248l162 121"/>
+  </g>
+  <circle cx="480" cy="184" r="42" fill="#176b9e"/>
+</svg>

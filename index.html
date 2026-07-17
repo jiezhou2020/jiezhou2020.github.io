@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="description" content="学术个人主页模板：个人简介、研究方向、动态与代表论文。" />
+    <title>姓名占位 | Academic Homepage</title>
+    <link rel="icon" href="favicon.svg" type="image/svg+xml" />
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <a class="skip-link" href="#main">跳到主要内容</a>
+    <header class="site-header">
+      <a class="site-name" href="#top" data-name>姓名占位</a>
+      <button class="menu-button" type="button" aria-expanded="false" aria-controls="site-nav">
+        <span></span><span></span><span></span><span class="sr-only">打开导航</span>
+      </button>
+      <nav id="site-nav" aria-label="主要导航">
+        <a href="#about">简介</a>
+        <a href="#news">动态</a>
+        <a href="#research">研究</a>
+        <a href="#publications">论文</a>
+        <a href="#contact">联系</a>
+      </nav>
+    </header>
+
+    <main id="main">
+      <section class="intro" id="top" aria-labelledby="intro-title">
+        <div class="intro-copy">
+          <p class="role" data-role>博士研究生 / 研究方向占位</p>
+          <h1 id="intro-title"><span data-name>姓名占位</span><small data-name-en>Your Name</small></h1>
+          <div id="bio"></div>
+          <div class="profile-links" id="profile-links" aria-label="个人链接"></div>
+        </div>
+        <figure class="portrait-wrap">
+          <img src="profile-placeholder.svg" alt="请替换为个人头像" />
+          <figcaption>建议替换为 4:5 或 1:1 的清晰个人照片</figcaption>
+        </figure>
+      </section>
+
+      <section class="page-section" id="about">
+        <header class="section-header"><span>01</span><h2>研究概览</h2></header>
+        <div class="research-intro" id="research-areas"></div>
+      </section>
+
+      <section class="page-section" id="news">
+        <header class="section-header"><span>02</span><h2>动态与报告</h2></header>
+        <div class="news-list" id="news-list"></div>
+      </section>
+
+      <section class="page-section" id="research">
+        <header class="section-header"><span>03</span><h2>教育与学术经历</h2></header>
+        <div class="experience-list" id="experience-list"></div>
+      </section>
+
+      <section class="page-section" id="publications">
+        <header class="section-header publications-heading">
+          <div><span>04</span><h2>代表论文</h2></div>
+          <div class="filters" id="publication-filters" aria-label="论文筛选"></div>
+        </header>
+        <div class="publication-list" id="publication-list"></div>
+      </section>
+
+      <section class="page-section contact" id="contact">
+        <header class="section-header"><span>05</span><h2>联系</h2></header>
+        <div class="contact-copy">
+          <p>欢迎围绕研究合作、学术交流和访问机会与我联系。</p>
+          <a class="email-link" data-email-link href="mailto:your.name@example.com">your.name@example.com</a>
+        </div>
+      </section>
+    </main>
+
+    <footer><span>© <span id="year"></span> <span data-name>姓名占位</span></span><span>Last updated <span data-updated>2026.07</span></span></footer>
+    <script src="content.js"></script>
+    <script src="app.js"></script>
+  </body>
+</html>

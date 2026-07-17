@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 1000" role="img" aria-labelledby="title desc">
+  <title id="title">个人头像占位图</title><desc id="desc">请替换为个人照片</desc>
+  <rect width="800" height="1000" fill="#eef2f3"/>
+  <circle cx="400" cy="365" r="142" fill="#c8d1d5"/>
+  <path d="M168 870c24-180 113-272 232-272s208 92 232 272" fill="#c8d1d5"/>
+  <path d="M260 880h280" stroke="#176b9e" stroke-width="8"/>
+</svg>
