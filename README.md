@@ -3,18 +3,8 @@
 Academic personal website for jiezhou2020.
 
 ## 更新博客
+从博客的“写文章”进入 [Pages CMS](https://app.pagescms.org/github/jiezhou2020/jiezhou2020.github.io)，用有写入权限的 GitHub 账号登录。首次安装只选 jiezhou2020.github.io，打开 main → 博客文章。新建或点击已有标题，填写标题、日期、分类和正文。二级标题自动生成目录。可在正文里插入图片和链接。
 
-用浏览器打开 `blog.html` 预览。当前三篇是排版示例，公开发布前请替换或删掉示例文章，并核对署名与日期。
+保存后会提交并触发 GitHub Pages 发布。未保存的草稿仅留在当前浏览器。上传图片或保存内容会写入公开仓库，删除也不能清除提交历史。不要上传私密文件。
 
-编辑 `blog.html`，在 `<template id="posts">` 后面加入如下内容。每篇的 id 用不重复的英文小写字母、数字和短横线，日期用年-月-日。第一个段落会作为摘要，二级标题自动生成目录，分类及阅读时间自动生成。
-
-```html
-<article id="my-first-note" data-date="2026-12-19" data-category="素材库">
-  <h1>笔记标题</h1>
-  <p>用一两句话介绍这条素材。</p>
-  <h2>值得记录的地方</h2>
-  <p>这里写正文，可以附上 <a href="https://example.org/">原文链接</a>。</p>
-</article>
-```
-
-插图可放在仓库的 `images` 文件夹，用 `<img src="images/example.png" alt="图片说明">` 引用。只放可公开的文件，不要直接粘贴来源不明的网页代码。发布后打开文章，复制地址栏即可分享；例如 `blog.html#my-first-note`。本地保存不会自动同步到 GitHub。
+每篇文章对应 _data/notes 下的一个 JSON 文件，文件名决定旧链接，请勿重命名。posts.json 由 GitHub Pages 的 Jekyll 构建生成。本地请用 Jekyll 预览，不能双击打开源文件。

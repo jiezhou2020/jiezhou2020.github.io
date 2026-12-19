@@ -1,0 +1,27 @@
+media:
+  input: images
+  output: /images
+  extensions: [jpg, jpeg, png, webp, gif]
+  rename: random
+content:
+  - name: notes
+    label: 博客文章
+    type: collection
+    path: _data/notes
+    format: json
+    filename: '{year}{month}{day}-{hour}{minute}{second}.json'
+    subfolders: false
+    fields:
+      - {name: title, label: 文章标题, type: string, required: true}
+      - name: date
+        label: 日期
+        type: date
+        required: true
+        options: {format: yyyy-MM-dd}
+      - {name: category, label: 分类, type: string, default: 科研笔记, required: true}
+      - name: body
+        label: 正文
+        type: rich-text
+        required: true
+        options:
+          format: html

@@ -1,6 +1,5 @@
 const select = selector => document.querySelector(selector);
-const posts = [...select('#posts').content.querySelectorAll('article')]
-  .sort((left, right) => right.dataset.date.localeCompare(left.dataset.date));
+const posts = [];
 const search = select('input');
 const archive = select('#archive');
 const reader = select('#reader');
@@ -45,18 +44,38 @@ function listPosts() {
     entry.className = 'entry';
     entry.href = `#${post.id}`;
     entry.append(element('h2', post.querySelector('h1').textContent),
-      element('p', post.querySelector('p').textContent), metadata(post));
+      element('p', post.querySelector('p')?.textContent.slice(0, 130) || ''), metadata(post));
     list.append(entry);
   }
   if (!list.children.length) list.append(element('p', '未找到笔记，请换个关键词或分类。'));
 }
 
-for (const name of new Set(['全部', ...posts.map(post => post.dataset.category)])) {
-  const button = element('button', name);
-  button.onclick = () => { category = name; listPosts(); };
-  select('#filters').append(button);
+function makePost([slug, data]) {
+  const post = element('article', '');
+  post.id = slug;
+  post.dataset.category = data.category.trim() || '随笔';
+  post.dataset.date = data.date.slice(0, 10);
+  post.append(element('h1', data.title));
+  const template = document.createElement('template');
+  template.innerHTML = data.body;
+  const allowed = new Set('p br hr h1 h2 h3 h4 h5 h6 ul ol li pre code strong b em i s del u a img blockquote sub sup mark table thead tbody tr th td div span figure figcaption'.split(' '));
+  for (const node of template.content.querySelectorAll('*')) {
+    if (!allowed.has(node.localName) || !(node instanceof HTMLElement)) {
+      node.remove();
+      continue;
+    }
+    for (const attr of [...node.attributes]) {
+      if (node.localName === 'img' && attr.name === 'alt') continue;
+      if ((node.localName === 'a' && attr.name === 'href') || (node.localName === 'img' && attr.name === 'src')) {
+        const url = URL.parse(attr.value, location.href);
+        if (url && (['https:', 'http:'].includes(url.protocol) || (attr.name === 'href' && url.protocol === 'mailto:'))) continue;
+      }
+      node.removeAttribute(attr.name);
+    }
+  }
+  post.append(template.content);
+  return post;
 }
-search.oninput = listPosts;
 
 function render() {
   const [slug, section] = location.hash.slice(1).split('/');
@@ -70,7 +89,10 @@ function render() {
   const back = element('a', '← 全部笔记');
   back.href = '#';
   back.className = 'back';
-  reader.append(back);
+  const manage = select('.write').cloneNode(false);
+  manage.className = 'manage';
+  manage.textContent = '管理文章 ↗';
+  reader.append(manage, back);
   if (!post) {
     reader.append(element('p', '没有找到这篇笔记。'));
     return;
@@ -99,6 +121,24 @@ function render() {
 }
 
 select('#top-link').onclick = event => { event.preventDefault(); window.scrollTo(0, 0); };
-window.addEventListener('hashchange', render);
-listPosts();
-render();
+async function start() {
+  const response = await fetch('posts.json', { cache: 'no-cache' });
+  if (!response.ok) throw new Error('文章加载失败');
+  posts.push(...Object.entries(await response.json()).map(makePost));
+  posts.sort((left, right) => right.dataset.date.localeCompare(left.dataset.date) || right.id.localeCompare(left.id));
+  for (const name of new Set(['全部', ...posts.map(post => post.dataset.category)])) {
+    const button = element('button', name);
+    button.onclick = () => { category = name; listPosts(); };
+    select('#filters').append(button);
+  }
+  search.oninput = listPosts;
+  window.addEventListener('hashchange', render);
+  listPosts();
+  render();
+}
+
+start().catch(() => {
+  const retry = element('a', '打开线上博客 ↗');
+  retry.href = 'https://jiezhou2020.github.io/blog.html';
+  select('#list').replaceChildren('暂时无法读取笔记，请刷新或', retry);
+});

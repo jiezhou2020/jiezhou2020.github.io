@@ -1,3 +1,8 @@
+.heading { display: flex; align-items: center; justify-content: space-between; }
+.write { background: var(--accent); color: var(--paper); border-radius: 7px; padding: 7px 15px; font-size: 15px; }
+.write:hover { color: var(--paper); text-decoration: underline; }
+.manage { float: right; font-size: 14px; color: var(--accent); }
+#filters { flex-wrap: wrap; }
 :root {
   --paper: #fff; --ink: #202427; --muted: #616b73; --rule: #e1e5e8;
   --tint: #f5f7f8; --accent: #146793;
